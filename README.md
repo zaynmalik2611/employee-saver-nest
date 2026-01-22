@@ -2,8 +2,6 @@
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
 
   <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
     <p align="center">
@@ -25,10 +23,43 @@
 
 [Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
 
+## API Endpoints
+
+### Authentication
+
+- `POST /login` - Login with hardcoded credentials
+  - Body: `{ "email": "admin@example.com", "password": "admin123" }`
+  - Success: `{ "token": "abc123" }`
+  - Error: 401 Unauthorized
+
+### Employees
+
+- `GET /employees` - Get employees with optional filters and pagination
+  - Query parameters:
+    - `search` - Search by name (LIKE)
+    - `minSalary` - Minimum salary filter
+    - `maxSalary` - Maximum salary filter
+    - `page` - Page number (default: 1)
+    - `limit` - Items per page (default: 10)
+  - Response: `{ "data": [...], "total": number, "page": number, "limit": number }`
+
+- `POST /employees` - Create new employee
+  - Body: `{ "name": "string", "role": "string", "salary": number }`
+  - Validation: name and role required, salary > 0
+  - Response: Created employee object
+
+### Database Setup
+
+Run the seed script to populate the employees table with sample data:
+
+```bash
+npm run seed
+```
+
 ## Project setup
 
 ```bash
-$ npm install
+npm install
 ```
 
 ## Compile and run the project
@@ -64,8 +95,8 @@ When you're ready to deploy your NestJS application to production, there are som
 If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
 
 ```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
+npm install -g @nestjs/mau
+mau deploy
 ```
 
 With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
